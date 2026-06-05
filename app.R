@@ -1,12 +1,3 @@
-#
-# This is a Shiny web application. You can run the application by clicking
-# the 'Run App' button above.
-#
-# Find out more about building applications with Shiny here:
-#
-#    https://shiny.posit.co/
-#
-
 library(tidyverse)
 library(shiny)
 library(bslib)
@@ -44,38 +35,14 @@ ui <- page_fluid(
 
     # Application title
     titlePanel("World Cup Cup Team Selection Tool"),
-    
-    # Name
-#    textInput(
-#      "name",
-#      "Name",
-#      placeholder = "First Last"
-#    ),
-    
-    # Email
-#    textInput(
-#      "email",
-#      "Email address"
-#    ),
-    
-   
 
-    h5("Total team cost may not exceed 60."),
-    verbatimTextOutput("total_cost"),
-
-    h5("Selected team labels."),
-    verbatimTextOutput("x"),
-
-    h5("Selected teams."),
-    verbatimTextOutput("teams"),
-    
     h5("Click on teams you wish to select."),
     h5("Click on letters to display different groups."),
     h5("Click the `Update Teams` button to calculate the cost of selected teams."),
+    h5("Repeat until satisfied with your selections."),
     h5("When you have finished your team selection, copy and paste the team labels and selected teams to the Google form."),
+    h5("It may be useful to have this tool and the Google form open in different browser windows."),
 
-    # Total Team Cost
-    submitButton(text = "Update Teams"),
 
     # card with a tab for each group
     navset_card_tab(
@@ -211,7 +178,19 @@ ui <- page_fluid(
                     "Ghana (2)" = "L4"
                   )
                 ))
-    )
+    ),
+    
+    # Total Team Cost
+    submitButton(text = "Update Teams"),
+    
+    h5("Total team cost may not exceed 60."),
+    verbatimTextOutput("total_cost"),
+    
+    h5("Selected team labels."),
+    verbatimTextOutput("x"),
+    
+    h5("Selected teams."),
+    verbatimTextOutput("teams")
 )
 
 
@@ -245,7 +224,7 @@ server <- function(input, output)
   })
   
   display_teams = reactive({
-    if ( length( input_vector() ) == 0 ) return ( " " )
+    if ( length( input_vector() ) == 0 ) return ( "teams to copy and paste will display here" )
     if ( my_costs() > 60 ) return ( " " )
     team_string( input_vector() )
   })
@@ -254,7 +233,7 @@ server <- function(input, output)
 #  output$email = renderText({ input$email })
   
   display_input = reactive({
-    if ( length( input_vector() ) == 0 ) return ( " ")
+    if ( length( input_vector() ) == 0 ) return ( "teams labels to copy and paste will display here")
     if ( my_costs() > 60 ) return ( " " )
     input_vector()
   })
